@@ -1,0 +1,509 @@
+/* ============================================================
+   TaskForge design system — hand-written, dependency-free CSS.
+   Dark-first, one accent ramp, fluid type, motion-safe.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-0: #07090f;
+  --bg-1: #0c111c;
+  --bg-2: #111827;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text-1: #eef2f8;
+  --text-2: #aab3c5;
+  --text-3: #6b7689;
+
+  /* Accent ramp */
+  --accent-1: #6366f1;
+  --accent-2: #22d3ee;
+  --accent-grad: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  --accent-soft: rgba(99, 102, 241, 0.14);
+
+  /* Status */
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+
+  /* Geometry */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Fluid type scale */
+  --fs-0: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --fs-1: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --fs-2: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --fs-3: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --fs-4: clamp(2.2rem, 1.7rem + 2.8vw, 3.6rem);
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: var(--fs-1);
+  line-height: 1.55;
+  color: var(--text-1);
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 110%, rgba(34, 211, 238, 0.1), transparent 55%),
+    var(--bg-0);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-1);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* ----------------------------- Layout ----------------------------- */
+
+.shell {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-grad);
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.55);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* ----------------------------- Buttons ---------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: var(--fs-0);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease;
+  user-select: none;
+}
+
+.btn-primary {
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(99, 102, 241, 0.5);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-1);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-3);
+  padding-inline: 0.6rem;
+}
+
+.btn-danger:hover {
+  color: var(--danger);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ------------------------------ Hero ------------------------------ */
+
+.hero {
+  padding-block: clamp(4rem, 12vh, 8rem) clamp(3rem, 9vh, 6rem);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+}
+
+.eyebrow {
+  font-size: var(--fs-0);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+
+.hero h1 {
+  font-size: var(--fs-4);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  max-width: 17ch;
+}
+
+.hero h1 .grad {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--text-2);
+  max-width: 52ch;
+  font-size: var(--fs-2);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* --------------------------- Feature grid ------------------------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  padding-block: 1rem 5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.card h3 {
+  font-size: var(--fs-1);
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  color: var(--text-2);
+  font-size: var(--fs-0);
+}
+
+.card .icon {
+  font-size: 1.3rem;
+  margin-bottom: 0.7rem;
+  display: inline-block;
+}
+
+/* ---------------------------- Auth card --------------------------- */
+
+.auth-wrap {
+  min-height: calc(100dvh - 80px);
+  display: grid;
+  place-items: center;
+  padding-block: 2rem;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-1);
+  display: grid;
+  gap: 1.2rem;
+}
+
+.auth-card h1 {
+  font-size: var(--fs-3);
+  letter-spacing: -0.02em;
+}
+
+.auth-card .sub {
+  color: var(--text-3);
+  font-size: var(--fs-0);
+  margin-top: -0.8rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: var(--fs-0);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.field input {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: var(--fs-0);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: var(--radius-s);
+  padding: 0.55rem 0.8rem;
+}
+
+.auth-alt {
+  font-size: var(--fs-0);
+  color: var(--text-3);
+  text-align: center;
+}
+
+.auth-alt a {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+/* --------------------------- Tasks board -------------------------- */
+
+.board-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2.2rem 1.4rem;
+  flex-wrap: wrap;
+}
+
+.board-head h1 {
+  font-size: var(--fs-3);
+  letter-spacing: -0.02em;
+}
+
+.board-head .who {
+  color: var(--text-3);
+  font-size: var(--fs-0);
+}
+
+.composer {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.composer input {
+  flex: 1;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 0.75rem 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.composer input:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 5rem;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 0.8rem 1rem;
+  transition: border-color 0.15s ease;
+}
+
+.task-row:hover {
+  border-color: var(--border-strong);
+}
+
+.task-title {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task-row[data-status="done"] .task-title {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.pill-select {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.9rem;
+  font-size: var(--fs-0);
+  font-weight: 600;
+  background: var(--bg-2);
+  cursor: pointer;
+}
+
+.pill-select[data-status="todo"] {
+  color: var(--warn);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.pill-select[data-status="in_progress"] {
+  color: var(--accent-2);
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.pill-select[data-status="done"] {
+  color: var(--ok);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-l);
+  padding: 3rem 1rem;
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+
+.empty strong {
+  color: var(--text-2);
+}
+
+/* ------------------------------ Footer ---------------------------- */
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.6rem;
+  color: var(--text-3);
+  font-size: var(--fs-0);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer a {
+  color: var(--text-2);
+}
+
+.footer a:hover {
+  color: var(--accent-2);
+}
+
+/* --------------------------- Motion guard ------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
